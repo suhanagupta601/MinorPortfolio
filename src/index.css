@@ -1,0 +1,252 @@
+/* ---------- Colors and fonts (change the whole look here) ---------- */
+:root {
+  --navy: #22223b;   /* text, buttons, lines */
+  --slate: #4a4e69;  /* secondary text */
+  --mauve: #9a8c98;  /* decoration only: too light for text */
+  --rose: #c9ada7;   /* shapes, photo background */
+  --blush: #f2e9e4;  /* page background */
+
+  --display: "Bodoni Moda", Didot, Georgia, serif;
+  --body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- background ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* clicking a nav link glides instead of jumping */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--blush);
+  color: var(--navy);
+  font-family: var(--body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--navy); }
+a:hover { color: var(--slate); }
+a:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+h1, p { margin: 0; }
+
+/* ---------- nav bar ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blush);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 28px 56px;
+}
+
+.nav__name {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.nav__links a { text-decoration: none; text-underline-offset: 6px; }
+.nav__links a:hover,
+.nav__links a.active { text-decoration: underline; }
+
+/* ---------- Home ---------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 32px 80px;
+}
+
+/* align first name, pic, last name in a line */
+.home__stage {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 40px;
+}
+
+/* Suhana Gupta title on home page*/
+.home__name {
+  margin-bottom: 90px;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(64px, 9vw, 128px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.home__name--first { text-align: right; }
+.home__name--last { text-align: left; }
+
+/* top padding reserves room for the curved greeting */
+.home__arch-wrap { padding: 44px 20px 0; }
+
+/* positioning anchor for the curved text */
+.home__arch-frame {
+  position: relative;
+  width: 250px;
+}
+
+/* greeting curved along the top of the arch */
+.home__greeting {
+  position: absolute;
+  top: -40px;
+  left: -20px;
+  width: 290px;
+  height: 170px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.home__greeting text {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--slate);
+}
+
+/* arched picture */
+.home__arch {
+  display: block;
+  width: 250px;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 140px 140px 15px 15px;
+  background: var(--rose);
+  outline-offset: 14px;
+}
+
+.home__intro {
+  max-width: 34rem;
+  margin-top: 40px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--slate);
+}
+
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--blush);
+  font-weight: 500;
+  text-decoration: none;
+}
+.button:hover { background: var(--slate); color: var(--blush); }
+
+.text-link { font-weight: 500; text-underline-offset: 6px; }
+
+/* each scroll section */
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+  /* stops the sticky nav from covering a section heading */
+  scroll-margin-top: 90px;
+}
+
+.page__title {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--navy);
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 88px);
+  line-height: 1;
+}
+
+/* ---------- Contact footer ---------- */
+.contact {
+  text-align: center;
+}
+
+.contact__links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 80px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__link {
+  display: inline-flex;
+  /* same colour as the .button background */
+  color: var(--navy);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* the icon inherits the link's colour */
+.contact__link svg {
+  width: 39px;
+  height: 39px;
+  fill: currentColor;
+}
+
+/* pop out on hover */
+.contact__link:hover,
+.contact__link:focus-visible {
+  color: var(--navy);
+  transform: translateY(-6px) scale(1.15);
+  filter: drop-shadow(0 8px 14px rgba(34, 34, 59, 0.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__link { transition: none; }
+  .contact__link:hover,
+  .contact__link:focus-visible { transform: none; }
+}
+
+/* OPENING WEBSITE ON A PHONE */
+@media (max-width: 760px) {
+  .nav { flex-direction: column; padding: 24px; }
+  .nav__links { gap: 24px; }
+
+  .home__stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 16px;
+  }
+  .home__arch-wrap { order: -1; }
+  .home__name--first,
+  .home__name--last { text-align: center; }
+  .home__arch { width: 220px; height: 300px; }
+
+  .contact__links { gap: 44px; }
+  .contact__link svg { width: 31px; height: 31px; }
+}
