@@ -1,24 +1,9 @@
 import { useMemo } from "react";
 
-/* ---------------------------------------------------------------
-   Aura — rendered once, behind the whole page.
-
-   The sunset wash and the twinkling dots sit in the top band of
-   the page (the Home hero only). The falling stars travel the
-   full height of the page: they set off in the hero and finish
-   at the very bottom, in Contact.
-
-   Purely decorative: it ignores the mouse and never covers text.
-
-   mode="pass"  stars fall past the bottom of the page and vanish
-   mode="land"  stars bounce off the bottom 1-3 times, then vanish
----------------------------------------------------------------- */
-
 type AuraProps = {
   mode?: "pass" | "land";
 };
 
-/* Random number range */
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 const TWINKLE_COUNT = 24;
@@ -28,11 +13,11 @@ export default function Aura({ mode = "pass" }: AuraProps) {
   const twinkles = useMemo(
     () =>
       Array.from({ length: TWINKLE_COUNT }, () => ({
-        left: rand(2, 98),          // % across the sunset
-        top: rand(3, 40),           // % down the sunset band
-        size: rand(1.5, 3),         // px
-        duration: rand(2.4, 6.5),   // s, its own twinkle speed
-        delay: rand(0, 6),          // s, so they're out of step
+        left: rand(2, 98),
+        top: rand(3, 40),
+        size: rand(1.5, 3),
+        duration: rand(2.4, 6.5),
+        delay: rand(0, 6),
       })),
     []
   );
@@ -47,30 +32,22 @@ export default function Aura({ mode = "pass" }: AuraProps) {
       return {
         left: from.left,
         start: `${(from.top * 33) / 100}vh`,
-        size: from.size,                 // px, matches its twinkle
-        /* One trip from the hero down to Contact takes half of a
-           cycle, so a shorter cycle is also a quicker fall. */
-        cycle: rand(12, 18),             // s between one fall and the next
-        delay: -rand(0, 18),             // negative = start mid-cycle
-        bounces: Math.ceil(rand(0, 3)),  // 1-3, only used in "land"
+        size: from.size,
+        cycle: rand(12, 18),
+        delay: -rand(0, 18),
+        bounces: Math.ceil(rand(0, 3)),
       };
     });
   }, [twinkles]);
 
   return (
     <div className="aura" aria-hidden="true">
-      {/* Three aurora layers. Each is built from the same three
-          colours, but every colour has its own wavy edge and every
-          layer drifts at its own rate — so the waves where the
-          colours meet keep sliding over one another. */}
       <AuraWave className="aura__wave aura__wave--back" variant="back" />
       <AuraWave className="aura__wave aura__wave--mid" variant="mid" />
       <AuraWave className="aura__wave aura__wave--front" variant="front" />
 
-      {/* Opalescent sheen that drifts sideways over the sunset. */}
       <div className="aura__sheen" />
 
-      {/* Still, twinkling dots, inside the sunset band at the top. */}
       <div className="aura__stars">
         {twinkles.map((s, i) => (
           <span
@@ -88,9 +65,6 @@ export default function Aura({ mode = "pass" }: AuraProps) {
         ))}
       </div>
 
-      {/* Four rare falling stars. Each breaks away from one of the
-          twinkles above and crosses the whole page on its own
-          cycle, so sightings are irregular. */}
       {falling.map((s, i) => (
         <span
           key={i}
@@ -113,26 +87,10 @@ export default function Aura({ mode = "pass" }: AuraProps) {
   );
 }
 
-/* ---------------------------------------------------------------
-   One aurora band.
-
-   Three colours only — peach, cream, pink — but each gets its OWN
-   wavy-bottomed shape rather than sharing one straight gradient.
-   The shapes are stacked peach over cream over pink, and each fades
-   out towards its own wavy lower edge, so the place where two
-   colours meet IS a wave, not a flat line. The pink shape reaches
-   deepest, so the end of the aura is a wave too.
-
-   Each variant uses a different set of crests, so when the three
-   layers drift over one another the waves never line up.
----------------------------------------------------------------- */
 const PEACH = "#F2B08C";
 const CREAM = "#F4DABB";
 const PINK = "#ECB8C4";
 
-/* Uneven crests: irregular spacing, differing depths. Per variant,
-   the peach edge sits highest, the cream edge below it, and the pink
-   edge lowest — the end of the aura. */
 const BANDS = {
   back: {
     peach:
@@ -169,10 +127,6 @@ function AuraWave({
 }) {
   const bands = BANDS[variant];
 
-  /* Each band holds its colour down most of its height, then
-     dissolves over the last stretch. That dissolve is what lets the
-     colour underneath come up through the wavy edge, so the meeting
-     of two colours is a soft wave rather than a hard outline. */
   const fade = (id: string, color: string, solidTo: string) => (
     <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stopColor={color} stopOpacity="1" />
@@ -189,11 +143,8 @@ function AuraWave({
         {fade(`aura-peach-${variant}`, PEACH, "46%")}
       </defs>
 
-      {/* deepest first: the pink edge is the end of the aura */}
       <path d={bands.pink} fill={`url(#aura-pink-${variant})`} />
-      {/* cream over it — their wavy edges are where the two colours meet */}
       <path d={bands.cream} fill={`url(#aura-cream-${variant})`} />
-      {/* peach on top, meeting the cream along its own wave */}
       <path d={bands.peach} fill={`url(#aura-peach-${variant})`} />
     </svg>
   );

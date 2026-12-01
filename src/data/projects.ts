@@ -3,8 +3,8 @@ export type Project = {
   tags: string[];
   blurb: string;
   href: string;
-  shot?: string; // screenshot path; the tinted placeholder shows until it's set
-  tint: string; // placeholder wash behind the title
+  shot?: string;
+  tint: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -58,13 +58,6 @@ export const PROJECTS: Project[] = [
     tint: "#e6ded6",
   },
   {
-    title: "Iventory",
-    tags: ["Swift"],
-    blurb: "WIP",
-    href: "#",
-    tint: "#e6ded6",
-  },
-  {
     title: "Artistry",
     tags: ["Styling", "Visual Storytelling"],
     blurb: "Featured in 'The Melting Pot' an editorial in Artistry Magazine's Fall 2026 issue, created alongside photographers, models, stylists, set designers, and fashion directors.",
@@ -77,5 +70,12 @@ export const PROJECTS: Project[] = [
     blurb: "Worked with creative directors, stylists, and other artists to create and model a runway piece for the Spring 2026 Synthesthesia in Motion: A Fashion Sonata.",
     href: "https://www.instagram.com/p/DV9N4qtjkHx/?hl=en",
     tint: "#ded6cc",
+  },
+  {
+    title: "Iventory",
+    tags: ["Swift"],
+    blurb: "WIP",
+    href: "#",
+    tint: "#e6ded6",
   },
 ];

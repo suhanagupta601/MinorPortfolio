@@ -1,7 +1,3 @@
-/* ---------------------------------------------------------------
-   EDIT THESE FOUR LINES to point the icons at your own accounts.
-   The email one must keep the "mailto:" prefix.
----------------------------------------------------------------- */
 const EMAIL = "suhana.gupta0516@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/suhanagupta16?igsh=MWlrdWN4MTZheHBsbA%3D%3D&utm_source=qr";
 const LINKEDIN = "https://www.linkedin.com/in/suhana-gupta/";

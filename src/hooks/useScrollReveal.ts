@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 
-// every section in <main> but Contact
 const SELECTOR = "main > *:not(#contact)";
-const SHIFT = 30; // px it drifts before settling
+const SHIFT = 30;
 
 export default function useScrollReveal() {
   useEffect(() => {

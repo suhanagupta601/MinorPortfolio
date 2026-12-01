@@ -8,7 +8,6 @@ export default function Home() {
 
         <div className="home__arch-wrap">
           <div className="home__arch-frame">
-            {/* The text rides an invisible arc that mirrors the photo's curve. */}
             <svg className="home__greeting" viewBox="0 0 270 170" role="img">
               <title>Welcome! My name is</title>
               <defs>

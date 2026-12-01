@@ -1,8 +1,7 @@
-/* ---------- Colors and fonts (change the whole look here) ---------- */
 :root {
-  --navy: #22223b;   /* text, buttons, lines */
+  --navy: #22223b;   /* text, buttons, lines, etc. */
   --slate: #4a4e69;  /* secondary text */
-  --mauve: #9a8c98;  /* decor- too light for text */
+  --mauve: #9a8c98;  /* decor color */
   --rose: #c9ada7;   /* shapes, photo background */
   --blush: #f2e9e4;  /* page background */
 
@@ -84,7 +83,6 @@ h1, h2, p { margin: 0; }
   padding: 150px 32px 80px;
 }
 
-/* align first name, pic, last name in a line */
 .home__stage {
   width: 100%;
   max-width: 1180px;
@@ -94,7 +92,7 @@ h1, h2, p { margin: 0; }
   column-gap: 40px;
 }
 
-/* Suhana Gupta title on home page*/
+/* title name home page*/
 .home__name {
   margin-bottom: 90px;
   font-family: var(--display);
@@ -107,17 +105,13 @@ h1, h2, p { margin: 0; }
 
 .home__name--first { text-align: right; }
 .home__name--last { text-align: left; }
-
-/* top padding reserves room for the curved greeting */
 .home__arch-wrap { padding: 44px 20px 0; }
 
-/* positioning anchor for the curved text */
 .home__arch-frame {
   position: relative;
   width: 230px;
 }
 
-/* greeting curved along the top of the arch */
 .home__greeting {
   position: absolute;
   top: -50px;
@@ -144,7 +138,6 @@ h1, h2, p { margin: 0; }
   height: 290px;
   object-fit: cover;
   border-radius: 140px 140px 15px 15px;
-  /* the old background colour, now a frame around the photo */
   border: 12px solid var(--rose);
 }
 
@@ -156,7 +149,6 @@ h1, h2, p { margin: 0; }
   color: var(--slate);
 }
 
-/* section links in the hero, which turn into buttons on hover */
 .home__links ul {
   display: flex;
   flex-wrap: wrap;
@@ -350,7 +342,6 @@ h1, h2, p { margin: 0; }
   line-height: 1.45;
 }
 
-/* same separator dot as the links on the home hero */
 .facts__dot {
   display: inline-block;
   width: 3px;
@@ -364,11 +355,12 @@ h1, h2, p { margin: 0; }
 
 /* ---------- Contacts ---------- */
 #contact {
-  padding-top: 100px;
-  margin-top: 90px;
+  padding-top: 0;
+  margin-top: 190px;
 }
 .contact {
   text-align: center;
+  padding-bottom: 16px;
 }
 
 .contact__links {
@@ -434,24 +426,10 @@ h1, h2, p { margin: 0; }
   .contact__link svg { width: 31px; height: 31px; }
 }
 
-/* ==========================================================
-   Sunset aura + stars  (src/components/Aura.tsx)
-   Rendered once, behind the whole page. The sunset only paints
-   the top band (the Home hero); the falling stars cross the
-   full page and finish at the bottom, in Contact.
-   It is decorative: it never catches the mouse, never covers text.
-   ========================================================== */
-
-/* the aura is full-bleed, so stop it making the page scroll sideways */
 html, body { overflow-x: hidden; }
 
-/* the aura's positioning frame is the whole page */
 #root { position: relative; }
 
-/* ...and the page content sits above it. Only <main> needs lifting:
-   the navbar is already fixed at z-index 10, and this must not be a
-   `#root > *` rule — that out-specifies `.nav` and would clobber its
-   `position: fixed`. */
 main {
   position: relative;
   z-index: 1;
@@ -465,9 +443,6 @@ main {
   pointer-events: none;
 }
 
-/* ---------- the two wavy sunset layers (Home hero only) ---------- */
-/* Each is wider than the frame so the blur spills out of sight at
-   the sides, leaving only the wavy lower edge soft. */
 .aura__wave {
   position: absolute;
   top: 0;
@@ -478,10 +453,6 @@ main {
   will-change: transform;
 }
 
-/* Each layer blurs and drifts at its own rate. Because they slide
-   sideways by different amounts, the overlaps keep shifting and the
-   colours blend into new mixes — the aurora effect. The layers stay
-   faint so text above them is never fighting the colour. */
 .aura__wave--back {
   filter: blur(34px);
   opacity: 0.26;
@@ -502,8 +473,6 @@ main {
   animation-delay: -2s;
 }
 
-/* Three different swells: each combines a slow sideways slide with a
-   stretch, and no two share a rhythm, so the bands never move as one. */
 @keyframes aura-veil-a {
   from { transform: translateX(-2.5%) scaleY(0.94) skewX(-1.5deg); }
   to   { transform: translateX(2.5%) scaleY(1.06) skewX(1.5deg); }
@@ -519,8 +488,6 @@ main {
   to   { transform: translateX(2%) scaleY(0.96) skewX(-2deg); }
 }
 
-/* ---------- opalescent sheen ---------- */
-/* Wider than the frame so it can drift without showing an edge. */
 .aura__sheen {
   position: absolute;
   top: 0;
@@ -547,7 +514,7 @@ main {
   to   { transform: translateX(7%); }
 }
 
-/* ---------- still, twinkling stars (in the sunset band) ---------- */
+/* ---------- stars (in the sunset gradient) ---------- */
 .aura__stars {
   position: absolute;
   top: 0;
@@ -596,7 +563,6 @@ main {
   100%   { top: 101%; opacity: 0; }
 }
 
-/* stars falling */
 @keyframes aura-fall-land-1 {
   0%     { top: var(--fall-start, 0); opacity: 0; }
   0.3%   { top: calc(var(--fall-start, 0px) + 2px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.5); }
@@ -663,8 +629,6 @@ main {
 }
 
 .skills__row + .skills__row { border-top: 1px solid rgba(34, 34, 59, 0.16); }
-
-/* and one closing off the last row */
 .skills__row:last-child { border-bottom: 1px solid rgba(34, 34, 59, 0.16); }
 
 .skills__label {
@@ -674,7 +638,6 @@ main {
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--navy);
-  /* centred against the whole block of words, however many lines it runs to */
   align-self: center;
 }
 
@@ -761,12 +724,10 @@ main {
 .projects {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* fine rows: useMasonry gives each card a row span, so the row gap
-     is folded into that span and a short card doesn't hold its row open */
   grid-auto-rows: 8px;
   column-gap: 28px;
   row-gap: 0;
-  margin: 36px 0 0;
+  margin: 36px 0 -28px;
   padding: 0;
   list-style: none;
 }
@@ -774,7 +735,7 @@ main {
 .project {
   display: flex;
   flex-direction: column;
-  align-self: start; /* card is as tall as its contents, nothing more */
+  align-self: start;
   min-width: 0;
   padding: 16px 16px 22px;
   border: 1px solid rgba(34, 34, 59, 0.14);
@@ -787,7 +748,6 @@ main {
   transform: translateY(-4px);
 }
 
-/* screenshot, or the tinted stand-in until there is one */
 .project__shot {
   position: relative;
   display: flex;
@@ -851,7 +811,7 @@ main {
 }
 
 @media (max-width: 900px) {
-  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; margin-bottom: -22px; }
 }
 
 @media (max-width: 600px) {

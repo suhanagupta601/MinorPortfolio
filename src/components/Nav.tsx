@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { NAV_LINKS } from "../data/navLinks";
 
 export default function Nav() {
-  // Which section is in the middle of the screen.
   const [active, setActive] = useState("");
-  // fades when you scroll
+  // fades on scroll
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
