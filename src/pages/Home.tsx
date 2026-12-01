@@ -21,7 +21,7 @@ export default function Home() {
               </text>
             </svg>
 
-            <img className="home__arch" src="/pfp.JPG" alt="Portrait of Suhana Gupta" />
+            <img className="home__arch" src="/pfp.jpg" alt="Portrait of Suhana Gupta" />
           </div>
         </div>
 
