@@ -11,7 +11,7 @@ export const PROJECTS: Project[] = [
   {
     title: "SkipIt",
     tags: ["TypeScript", "Firebase", "DoesTheDogDie API", "TMDB API"],
-    blurb:"",
+    blurb:"Skipit is an application that helps users to avoid viewing personal, trigerring content in movies. The user can point your phone at the content, and Skipit identifies the film by its audio, then shows which trigger categories it contains and the timestamp of each scene.",
     href: "https://skipit-mobile.vercel.app/",
     tint: "#e6ded6",
   },
@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Sentiment Aura",
     tags: ["React", "p5.js", "Python", "FastAPI", "OpenAPI"],
-    blurb: "A full stack web application that streams audio via WebSockets, auto-scrolls through a live transcript, and then re-renders a 600-particle Perline noise field that shifts in correspondence to the speaker's emotional sentiment rating.",
+    blurb: "A full stack web application that streams audio via WebSockets, auto-scrolls through a live transcript, and then re-renders a 600-particle Perlin noise field that shifts in correspondence to the speaker's emotional sentiment rating.",
     href: "https://github.com/suhanagupta601/SentimentAura/blob/main/README.md",
     tint: "#dcdbe6",
   },
@@ -51,20 +51,6 @@ export const PROJECTS: Project[] = [
     tint: "#ded6cc",
   },
   {
-    title: "Artistry",
-    tags: ["React", "TypeScript", "Vite"],
-    blurb: "The page you are looking at now!",
-    href: "#",
-    tint: "#ded6cc",
-  },
-  {
-    title: "The Fashion Society",
-    tags: ["React", "TypeScript", "Vite"],
-    blurb: "The page you are looking at now!",
-    href: "#",
-    tint: "#ded6cc",
-  },
-  {
     title: "Simple Calculator",
     tags: ["Java", "JUnit Testing", "Swing Library"],
     blurb: "A simple calculator that handles various operations such as adding, subtracting, and multiplying. This project enhanced my knowledge of handling diverse and numerous amounts of edge cases through debugging and testing, learning how to architect a project, and understanding what goes into making thoughful design decisions early on to prevent accumulating roadblocks.",
@@ -73,9 +59,23 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Iventory",
-    tags: ["Swfit"],
+    tags: ["Swift"],
     blurb: "WIP",
     href: "#",
     tint: "#e6ded6",
+  },
+  {
+    title: "Artistry",
+    tags: ["Styling", "Visual Storytelling"],
+    blurb: "Featured in 'The Melting Pot' an editorial in Artistry Magazine's Fall 2026 issue, created alongside photographers, models, stylists, set designers, and fashion directors.",
+    href: "#",
+    tint: "#ded6cc",
+  },
+  {
+    title: "The Fashion Society",
+    tags: ["Creative Collaboration", "Styling", "Visual Storytelling", "Runway Modeling"],
+    blurb: "Worked with creative directors, stylists, and other artists to create and model a runway piece for the Spring 2026 Synthesthesia in Motion: A Fashion Sonata.",
+    href: "https://www.instagram.com/p/DV9N4qtjkHx/?hl=en",
+    tint: "#ded6cc",
   },
 ];

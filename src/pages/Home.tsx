@@ -32,7 +32,6 @@ export default function Home() {
         A third year Computer Science and Mathematics major, minoring in Global Fashion at Northeastern University
       </p>
 
-      {/* The section links live here instead of in the navbar. */}
       <nav className="home__links" aria-label="Sections">
         <ul>
           {NAV_LINKS.map((link) => (
