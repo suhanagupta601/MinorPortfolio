@@ -1,22 +1,24 @@
 import { useEffect, useState } from "react";
-
-const links = [
-  { id: "about", label: "ABOUT" },
-  { id: "skills", label: "SKILLS" },
-  { id: "projects", label: "PROJECTS" },
-  { id: "contact", label: "CONTACT" },
-];
+import { NAV_LINKS } from "../data/navLinks";
 
 export default function Nav() {
-  // Tracks which section is currently in the middle of the screen.
+  // Which section is in the middle of the screen.
   const [active, setActive] = useState("");
+  // fades when you scroll
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const sections = links
+    const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = NAV_LINKS
       .map((link) => document.getElementById(link.id))
       .filter((el) => el !== null);
 
-    // Fires when a section crosses the middle band of the viewport.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -31,11 +33,11 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="nav">
+    <header className={shown ? "nav nav--shown" : "nav"}>
       <a href="#top" className="nav__name">suhana gupta</a>
       <nav aria-label="Main">
         <ul className="nav__links">
-          {links.map((link) => (
+          {NAV_LINKS.map((link) => (
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
