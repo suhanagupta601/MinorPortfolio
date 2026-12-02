@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     tint: "#e6ded6",
   },
   {
-    title: "The Melting Pot (part of Artistry's Flall '26 issue)",
+    title: "The Melting Pot (Artistry's Fall '26 issue)",
     tags: ["Styling", "Visual Storytelling"],
     blurb: "Featured in 'The Melting Pot' an editorial in Artistry Magazine's Fall 2026 issue, created alongside photographers, models, stylists, set designers, and fashion directors.",
     href: "#",
