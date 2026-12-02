@@ -1,5 +1,3 @@
-// Each row of the Skills section: a label and the words under it.
-// `from` is the side the row crawls in from when the page first loads.
 export type SkillRow = {
   label: string;
   from: "right" | "left";
